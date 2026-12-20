@@ -113,6 +113,9 @@ class LCRM_Bricks_Native {
 				continue;
 			}
 			$clave = sanitize_key( $id );
+			if ( 'consent' === $clave ) {
+				continue; // Va en payload.consent; repetirlo en el mensaje solo ensucia la ficha.
+			}
 			if ( 'name' === $clave && ! isset( $claves_crm['name'] ) && ( $sin_esquema || isset( $claves_crm['fname'] ) ) ) {
 				$partes = preg_split( '/\s+/', $v, 2 );
 				$valores['fname'] = $partes[0];

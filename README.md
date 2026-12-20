@@ -48,7 +48,7 @@ Formularios de Bricks** se escribe una línea por formulario: `idDeBricks = idDe
 - El **ID de cada campo en Bricks es la clave del campo en el CRM** (`email`, `phone`, `plan`…).
   No hay mapeo campo por campo.
 - Un campo `name` se parte en `fname` y `lname`.
-- Los campos que el CRM no conoce se agregan, con su etiqueta, al campo de mensaje.
+- Los campos que el CRM no conoce se agregan, con su etiqueta, al campo de mensaje. Una casilla con ID `consent` cuenta como aceptación y no se repite en el mensaje (0.2.1).
 - «Prefijo de país» completa los teléfonos escritos sin «+» (1 = EE. UU.).
 - Si el CRM no responde: cola con la misma clave de idempotencia + correo de respaldo. Si
   responde 400, queda como fallido en la cola. El visitante siempre ve el éxito de Bricks.
